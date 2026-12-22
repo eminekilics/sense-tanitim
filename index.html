@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S.E.N.S.E — Proje Tanıtımı</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1318;
+      --card: #171d25;
+      --text: #eef2f6;
+      --muted: #a6b2c0;
+      --accent: #7cc4fa;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sense-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .sense-mini {
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+
+    .sense-step {
+      background-color: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--accent);
+    }
+
+    .sense-logo-box {
+      background: radial-gradient(circle at 50% 0%, rgba(124, 196, 250, 0.14), rgba(23, 29, 37, 0.92) 70%);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .tab-btn {
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background-color: rgba(124, 196, 250, 0.16);
+      color: #eef2f6;
+      border-color: rgba(124, 196, 250, 0.5);
+    }
+
+    .screen-frame {
+      background-color: #0b0e12;
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .screen-frame:hover {
+      border-color: rgba(124, 196, 250, 0.45);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="min-h-screen px-5 py-9 sm:py-12 leading-relaxed overflow-x-hidden">
+  <main class="max-w-[720px] mx-auto">
+    <!-- Üst Kısım: Logo, Başlık ve Alt Başlık -->
+    <header class="text-center pt-2 pb-8 border-b" style="border-color: var(--border);">
+      <div class="sense-logo-box w-28 h-28 mx-auto mb-5 rounded-2xl flex items-center justify-center overflow-hidden p-1.5">
+        <img
+          src="logo.png"
+          alt="S.E.N.S.E logosu"
+          class="w-full h-full object-cover rounded-xl"
+          onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+        />
+        <!-- Fallback Inline SVG Logo (logo.png bulunamazsa görünür) -->
+        <svg viewBox="0 0 160 120" class="w-full h-full hidden p-1" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="S.E.N.S.E logosu">
+          <defs>
+            <linearGradient id="senseGrad" x1="12" y1="20" x2="148" y2="85" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#eef2f6"/>
+              <stop offset="55%" stop-color="#cfd8e3"/>
+              <stop offset="100%" stop-color="#7cc4fa"/>
+            </linearGradient>
+          </defs>
+          <path
+            d="M16 54C28 34 46 27 64 27C77 27 89 34 97 54C99 58 103 58 105 54L112 31L121 71L129 44L135 54H146"
+            stroke="url(#senseGrad)"
+            stroke-width="4.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M16 54C28 73 46 80 64 80C76 80 88 73 96 56"
+            stroke="url(#senseGrad)"
+            stroke-width="4.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <circle cx="57" cy="53.5" r="11.5" stroke="#eef2f6" stroke-width="4"/>
+          <circle cx="57" cy="53.5" r="4" fill="#7cc4fa"/>
+          <text x="80" y="106" text-anchor="middle" fill="#eef2f6" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" letter-spacing="5">S.E.N.S.E</text>
+        </svg>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-[0.06em] mb-2.5">S.E.N.S.E</h1>
+      <p class="text-base sm:text-[1.05rem] max-w-[580px] mx-auto" style="color: var(--muted);">
+        KOBİ’ler için gizliliği koruyan, insan hatasını minimize etmeye yönelik siber güvenlik karar destek ürünü.
+      </p>
+    </header>
+
+    <!-- Neden S.E.N.S.E? -->
+    <section class="sense-card rounded-2xl p-6 sm:p-7 mt-7">
+      <h2 class="text-[1.1rem] font-semibold mb-2.5" style="color: var(--accent);">Neden S.E.N.S.E?</h2>
+      <p class="text-[0.97rem] mb-3" style="color: var(--text);">
+        Küçük ve orta ölçekli işletmeler (KOBİ’ler) sayıca çok fazla olmasına rağmen çoğunun özel bir IT çalışanı bile bulunmuyor. Siber güvenlik günümüzün en kritik başlıklarından biri ve saldırıların büyük çoğunluğu doğrudan <strong class="font-semibold text-white">insan hatasından</strong> kaynaklanıyor.
+      </p>
+      <p class="text-[0.97rem]" style="color: var(--text);">
+        S.E.N.S.E; pahalı kurumsal yazılımlar gerektirmeden ve özel verileri dışarı çıkarmadan, çalışanların ve işletmenin riskleri erkenden fark etmesini sağlayan hafif bir <strong class="font-semibold text-white">karar destek ürünüdür</strong>.
+      </p>
+    </section>
+
+    <!-- Nasıl Çalışır? -->
+    <section class="sense-card rounded-2xl p-6 sm:p-7 mt-6">
+      <h2 class="text-[1.1rem] font-semibold mb-3" style="color: var(--accent);">Nasıl Çalışır?</h2>
+      <div class="flex flex-col gap-2.5">
+        <div class="sense-step rounded-r-xl px-4 py-3 text-[0.95rem]">
+          <strong class="font-semibold text-white">1. Cihazda kalır:</strong>
+          <span style="color: var(--muted);"> Sistem metrikleri ve e-posta içeriği kullanıcının bilgisayarından çıkmaz.</span>
+        </div>
+        <div class="sense-step rounded-r-xl px-4 py-3 text-[0.95rem]">
+          <strong class="font-semibold text-white">2. Risk puanına dönüşür:</strong>
+          <span style="color: var(--muted);"> Anomali ve oltalama sinyalleri 0–100 arası anlaşılır bir risk skoruna çevrilir.</span>
+        </div>
+        <div class="sense-step rounded-r-xl px-4 py-3 text-[0.95rem]">
+          <strong class="font-semibold text-white">3. Karar insandadır:</strong>
+          <span style="color: var(--muted);"> Otomatik silme/engelleme yapmaz; yalnızca dikkat gerektiren uyarıları öne çıkarır.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ürün Nasıl Görünüyor? -->
+    <section class="sense-card rounded-2xl p-6 sm:p-7 mt-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+        <h2 class="text-[1.1rem] font-semibold" style="color: var(--accent);">Ürün Nasıl Görünüyor?</h2>
+        <!-- Sekme Değiştirici -->
+        <div class="inline-flex p-1 rounded-xl gap-1 self-start sm:self-auto" style="background-color: rgba(255,255,255,0.04); border: 1px solid var(--border);">
+          <button
+            type="button"
+            data-tab="host"
+            class="tab-btn active text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg border border-transparent text-[#a6b2c0] cursor-pointer"
+          >
+            Host / Çalışan
+          </button>
+          <button
+            type="button"
+            data-tab="it"
+            class="tab-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg border border-transparent text-[#a6b2c0] cursor-pointer"
+          >
+            IT Paneli
+          </button>
+        </div>
+      </div>
+
+      <!-- Host / Çalışan Ekranı -->
+      <div id="panel-host" class="screen-panel">
+        <div
+          class="screen-frame rounded-xl overflow-hidden cursor-zoom-in relative group"
+          onclick="openLightbox('Ekran görüntüsü 2026-12-22 124059.png', 'Host / Çalışan Ekranı — Yerel Posta Koruması')"
+        >
+          <img
+            src="Ekran görüntüsü 2026-12-22 124059.png"
+            alt="S.E.N.S.E Host / Çalışan ekranı"
+            class="w-full h-auto block"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+          <div class="hidden p-8 text-center" style="color: var(--muted);">
+            <p class="text-sm font-medium text-white mb-1">Host / Çalışan Ekranı Önizlemesi</p>
+            <p class="text-xs">Görsel dosyası (Ekran görüntüsü 2026-12-22 124059.png) aynı klasöre eklendiğinde burada görünür.</p>
+          </div>
+          <span class="hidden sm:inline-flex items-center gap-1.5 absolute bottom-3 right-3 text-xs font-medium px-2.5 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity" style="background: rgba(15,19,24,0.85); color: #eef2f6; border: 1px solid var(--border);">
+            Büyütmek için tıkla
+          </span>
+        </div>
+        <p class="text-[0.92rem] mt-3" style="color: var(--muted);">
+          Çalışanın (host) gördüğü yerel posta koruması ekranı. Mail içeriği cihazdan çıkmaz; kullanıcı risk skorunu ve uyarı nedenlerini anında görür.
+        </p>
+      </div>
+
+      <!-- IT Güvenlik Paneli -->
+      <div id="panel-it" class="screen-panel hidden">
+        <div
+          class="screen-frame rounded-xl overflow-hidden cursor-zoom-in relative group"
+          onclick="openLightbox('Ekran görüntüsü 2026-12-22 124138.png', 'IT Güvenlik Paneli — Özet Risk Görünümü')"
+        >
+          <img
+            src="Ekran görüntüsü 2026-12-22 124138.png"
+            alt="S.E.N.S.E IT Güvenlik Paneli ekranı"
+            class="w-full h-auto block"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+          <div class="hidden p-8 text-center" style="color: var(--muted);">
+            <p class="text-sm font-medium text-white mb-1">IT Güvenlik Paneli Önizlemesi</p>
+            <p class="text-xs">Görsel dosyası (Ekran görüntüsü 2026-12-22 124138.png) aynı klasöre eklendiğinde burada görünür.</p>
+          </div>
+          <span class="hidden sm:inline-flex items-center gap-1.5 absolute bottom-3 right-3 text-xs font-medium px-2.5 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity" style="background: rgba(15,19,24,0.85); color: #eef2f6; border: 1px solid var(--border);">
+            Büyütmek için tıkla
+          </span>
+        </div>
+        <p class="text-[0.92rem] mt-3" style="color: var(--muted);">
+          IT / yönetici ekranı. Ham mail içeriği veya kişisel loglar görünmez; yalnızca risk skorları, host durumu ve korelasyon uyarıları özetlenir.
+        </p>
+      </div>
+      <p class="text-xs mt-2.5 sm:hidden" style="color: #7cc4fa;">
+        İpucu: Görsele dokunarak tam ekranda büyütebilirsiniz.
+      </p>
+    </section>
+
+    <!-- Neyi Farklı Yapar? -->
+    <section class="sense-card rounded-2xl p-6 sm:p-7 mt-6">
+      <h2 class="text-[1.1rem] font-semibold mb-3.5" style="color: var(--accent);">Neyi Farklı Yapar?</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="sense-mini rounded-xl p-4">
+          <strong class="block text-[0.98rem] font-semibold mb-1.5 text-white">Mahremiyet odaklı</strong>
+          <span class="block text-[0.92rem]" style="color: var(--muted);">Ham kayıt yerine yalnızca özet risk skoru paylaşılır.</span>
+        </div>
+        <div class="sense-mini rounded-xl p-4">
+          <strong class="block text-[0.98rem] font-semibold mb-1.5 text-white">KOBİ ölçeğinde</strong>
+          <span class="block text-[0.92rem]" style="color: var(--muted);">Kalabalık SOC ekipleri gerektirmeden sade görünüm sunar.</span>
+        </div>
+        <div class="sense-mini rounded-xl p-4">
+          <strong class="block text-[0.98rem] font-semibold mb-1.5 text-white">Açıklanabilir</strong>
+          <span class="block text-[0.92rem]" style="color: var(--muted);">Yüksek skorun neden geldiği anlaşılır ipuçlarıyla görünür.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ekip & Danışman -->
+    <section class="sense-card rounded-2xl p-6 sm:p-7 mt-6">
+      <h2 class="text-[1.1rem] font-semibold mb-2.5" style="color: var(--accent);">Ekip &amp; Danışman</h2>
+      <p class="text-[0.95rem] space-y-1" style="color: var(--muted);">
+        <span class="block"><strong class="font-semibold" style="color: var(--text);">Ekip:</strong> Emine Kılıç, Cevahir Işın Mete, Aleyna Akkaya</span>
+        <span class="block"><strong class="font-semibold" style="color: var(--text);">Danışman:</strong> Hunaida Avvad</span>
+      </p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-9 text-center text-[0.85rem]" style="color: var(--muted);">
+      Bitirme Projesi Tanıtım Sayfası — S.E.N.S.E
+    </footer>
+  </main>
+
+  <!-- Tam Ekran Görsel İnceleme (Lightbox) -->
+  <div
+    id="lightbox"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+    style="background: rgba(7, 10, 14, 0.92);"
+    onclick="closeLightbox(event)"
+  >
+    <div class="relative max-w-5xl w-full flex flex-col items-center">
+      <div class="w-full flex items-center justify-between mb-3 gap-4">
+        <span id="lightbox-caption" class="text-sm font-medium truncate" style="color: var(--text);"></span>
+        <button
+          type="button"
+          onclick="closeLightbox()"
+          class="px-3.5 py-1.5 rounded-lg text-sm font-medium shrink-0 cursor-pointer"
+          style="background: rgba(255,255,255,0.1); color: #eef2f6; border: 1px solid var(--border);"
+        >
+          Kapat
+        </button>
+      </div>
+      <img
+        id="lightbox-img"
+        src=""
+        alt=""
+        class="max-w-full max-h-[82vh] rounded-xl border object-contain"
+        style="border-color: var(--border); background: #0f1318;"
+      />
+    </div>
+  </div>
+
+  <script>
+    // Sekme (Host / IT) geçişi
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const panels = {
+      host: document.getElementById('panel-host'),
+      it: document.getElementById('panel-it'),
+    };
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        Object.keys(panels).forEach((key) => {
+          panels[key].classList.toggle('hidden', key !== target);
+        });
+      });
+    });
+
+    // Tam ekran lightbox kontrolü
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    function openLightbox(src, caption) {
+      lightboxImg.src = src;
+      lightboxImg.alt = caption;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(event) {
+      if (event && event.target === lightboxImg) return;
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
